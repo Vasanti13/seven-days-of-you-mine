@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 50% 95%;
+    --foreground: 0 20% 15%;
+
+    --card: 30 40% 97%;
+    --card-foreground: 0 20% 15%;
+
+    --popover: 30 40% 97%;
+    --popover-foreground: 0 20% 15%;
+
+    --primary: 350 65% 45%;
+    --primary-foreground: 30 50% 97%;
+
+    --secondary: 350 60% 88%;
+    --secondary-foreground: 350 65% 30%;
+
+    --muted: 30 30% 90%;
+    --muted-foreground: 0 10% 45%;
+
+    --accent: 10 60% 70%;
+    --accent-foreground: 0 20% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 350 30% 85%;
+    --input: 350 30% 85%;
+    --ring: 350 65% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 30 40% 96%;
+    --sidebar-foreground: 0 20% 15%;
+    --sidebar-primary: 350 65% 45%;
+    --sidebar-primary-foreground: 30 50% 97%;
+    --sidebar-accent: 350 60% 92%;
+    --sidebar-accent-foreground: 0 20% 15%;
+    --sidebar-border: 350 30% 85%;
+    --sidebar-ring: 350 65% 45%;
+
+    /* Custom romantic tokens */
+    --cream: 30 50% 95%;
+    --rose: 350 80% 65%;
+    --rose-light: 350 60% 88%;
+    --rose-dark: 350 65% 35%;
+    --crimson: 0 70% 45%;
+    --blush: 350 50% 92%;
+    --gold: 40 60% 55%;
+    --scrapbook-shadow: 0 4px 20px -4px hsla(0, 20%, 15%, 0.15);
+  }
+
+  .dark {
+    --background: 0 20% 8%;
+    --foreground: 30 50% 95%;
+    --card: 0 20% 12%;
+    --card-foreground: 30 50% 95%;
+    --popover: 0 20% 12%;
+    --popover-foreground: 30 50% 95%;
+    --primary: 350 65% 55%;
+    --primary-foreground: 30 50% 97%;
+    --secondary: 350 30% 20%;
+    --secondary-foreground: 350 60% 88%;
+    --muted: 0 15% 18%;
+    --muted-foreground: 30 20% 65%;
+    --accent: 10 40% 40%;
+    --accent-foreground: 30 50% 95%;
+    --border: 0 15% 22%;
+    --input: 0 15% 22%;
+    --ring: 350 65% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Caveat', cursive;
+  }
+}
+
+@layer components {
+  .font-handwritten {
+    font-family: 'Caveat', cursive;
+  }
+
+  .font-body {
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .scrapbook-page {
+    @apply min-h-screen relative overflow-hidden;
+    background-image: 
+      radial-gradient(circle at 20% 80%, hsla(350, 60%, 88%, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, hsla(10, 60%, 70%, 0.15) 0%, transparent 50%),
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(30, 45%, 93%) 100%);
+  }
+
+  .polaroid-frame {
+    @apply bg-white p-3 pb-14 shadow-lg;
+    box-shadow: 0 4px 15px -3px rgba(0,0,0,0.15), 0 2px 6px -2px rgba(0,0,0,0.1);
+  }
+
+  .tape-effect {
+    @apply relative;
+  }
+
+  .tape-effect::before {
+    content: '';
+    @apply absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6;
+    background: hsla(40, 60%, 85%, 0.7);
+    transform: translateX(-50%) rotate(-2deg);
+    z-index: 10;
+  }
+
+  .comic-frame {
+    @apply border-4 border-foreground rounded-lg relative;
+    box-shadow: 4px 4px 0 hsl(var(--foreground));
+  }
+
+  .speech-bubble {
+    @apply relative bg-white rounded-2xl px-4 py-3 font-handwritten text-lg;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .speech-bubble::after {
+    content: '';
+    @apply absolute -bottom-3 left-8 w-0 h-0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 14px solid white;
+  }
+
+  .stamp-badge {
+    @apply inline-flex items-center justify-center rounded-full border-4 border-primary px-6 py-3 font-handwritten text-xl text-primary;
+    transform: rotate(-5deg);
+    box-shadow: inset 0 0 0 2px hsl(var(--primary));
+  }
+
+  .typewriter-cursor::after {
+    content: '|';
+    @apply animate-pulse text-primary;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      hsla(0, 0%, 0%, 0.3) 0%,
+      hsla(0, 0%, 0%, 0.5) 50%,
+      hsla(0, 0%, 0%, 0.7) 100%
+    );
+  }
+
+  .vignette {
+    box-shadow: inset 0 0 100px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsla(350, 80%, 65%, 0.5), 0 0 40px hsla(350, 80%, 65%, 0.2);
+  }
+
+  .scrapbook-btn {
+    @apply font-handwritten text-xl px-8 py-4 rounded-full bg-primary text-primary-foreground;
+    @apply transition-all duration-300 hover:scale-105 active:scale-95;
+    box-shadow: 0 4px 15px -3px hsla(350, 65%, 45%, 0.4);
+  }
+
+  .scrapbook-btn:hover {
+    box-shadow: 0 6px 25px -5px hsla(350, 65%, 45%, 0.5);
+  }
+
+  .day-badge {
+    @apply font-handwritten text-sm px-3 py-1 rounded-full bg-secondary text-secondary-foreground;
+  }
+}
+
+@layer utilities {
+  @keyframes float-heart {
+    0% {
+      transform: translateY(100vh) rotate(0deg) scale(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+      transform: translateY(90vh) rotate(15deg) scale(1);
+    }
+    90% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-10vh) rotate(45deg) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slow-zoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.1);
+    }
+  }
+
+  @keyframes stamp-slam {
+    0% {
+      transform: scale(3) rotate(-15deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(0.9) rotate(-5deg);
+      opacity: 1;
+    }
+    70% {
+      transform: scale(1.1) rotate(-8deg);
+    }
+    100% {
+      transform: scale(1) rotate(-5deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-10px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    45% { transform: scale(1); }
+    65% { transform: scale(1.05); }
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .animate-float-heart {
+    animation: float-heart var(--duration, 8s) var(--delay, 0s) ease-in infinite;
+  }
+
+  .animate-slow-zoom {
+    animation: slow-zoom 20s ease-in-out infinite alternate;
+  }
+
+  .animate-stamp {
+    animation: stamp-slam 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards;
+  }
+
+  .animate-heartbeat {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 2s ease-in-out infinite;
+  }
+}
